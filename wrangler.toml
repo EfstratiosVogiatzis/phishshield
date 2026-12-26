@@ -1,0 +1,17 @@
+name = "phishshield-check"
+main = "src/worker.js"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Der Worker verschickt Antwort-Mails über Cloudflare Email Routing.
+# Die Empfangsadresse check@phishshield.ch wird im Cloudflare-Dashboard
+# unter "Email Routing" auf diesen Worker geleitet (siehe README.md).
+
+# Für die Team-Warnung bei gefährlichen Mails (env.SENDER)
+[[send_email]]
+name = "SENDER"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "phishshield-log"
+database_id = "DEINE_DATABASE_ID"
